@@ -97,6 +97,14 @@
     }
     cx.restore();
   }
+  function flou(im, taille) {
+    var w = Math.max(8, Math.round(taille)), h = Math.max(8, Math.round(taille * im.height / im.width));
+    var a = document.createElement('canvas'); a.width = w; a.height = h;
+    var x = a.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, w, h);
+    var b = document.createElement('canvas'); b.width = w * 2; b.height = h * 2;
+    var y = b.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(a, 0, 0, b.width, b.height);
+    return b;
+  }
   function filetOr(cx, y, x0, x1) {
     cx.fillStyle = or(cx, x0, 0, x1, 0); cx.fillRect(x0, y, x1 - x0, 0.6);
     cx.save(); cx.translate((x0 + x1) / 2, y + 0.3); cx.rotate(Math.PI / 4); cx.fillStyle = OR; cx.fillRect(-1.8, -1.8, 3.6, 3.6); cx.restore();
@@ -134,9 +142,11 @@
     lueur.addColorStop(0, 'rgba(150,90,240,0.35)'); lueur.addColorStop(1, 'rgba(150,90,240,0)');
     cx.fillStyle = lueur; cx.fillRect(0, 0, BW, BH);
     guilloche(cx, LILAS, 0.13, 46, 5);
-    rosace(cx, 285, 132, 62, OR, 0.10);
     var logo = await img('img/logo-mark.png');
-    if (logo) { cx.save(); cx.globalAlpha = 0.06; contenir(cx, logo, 170, 58, 150, 130); cx.restore(); }
+    if (logo) {
+      cx.save(); cx.globalCompositeOperation = 'screen'; cx.globalAlpha = 0.55; contenir(cx, flou(logo, 46), 120, 30, 230, 190); cx.restore();
+      cx.save(); cx.globalCompositeOperation = 'screen'; cx.globalAlpha = 0.14; contenir(cx, logo, 140, 48, 190, 150); cx.restore();
+    }
 
     arrondi(cx, 11, 8, 42, 40, 7); cx.fillStyle = '#ffffff'; cx.fill();
     cx.lineWidth = 1.1; cx.strokeStyle = or(cx, 11, 8, 53, 48); cx.stroke();
@@ -187,9 +197,11 @@
     var cx = c.getContext('2d'); cx.scale(k, k);
     cx.fillStyle = '#fbf8f1'; cx.fillRect(0, 0, BW, BH);
     guilloche(cx, VERT, 0.07, 46, 5);
-    rosace(cx, 162, 112, 70, VERT, 0.05);
     var logo = await img('img/logo-mark.png');
-    if (logo) { cx.save(); cx.globalAlpha = 0.05; contenir(cx, logo, 112, 60, 100, 100); cx.restore(); }
+    if (logo) {
+      cx.save(); cx.globalAlpha = 0.16; contenir(cx, flou(logo, 46), 62, 22, 200, 176); cx.restore();
+      cx.save(); cx.globalAlpha = 0.05; contenir(cx, logo, 82, 40, 160, 140); cx.restore();
+    }
     var bande = cx.createLinearGradient(0, 0, BW, 0);
     bande.addColorStop(0, '#1c0b52'); bande.addColorStop(1, NUIT);
     cx.fillStyle = bande; cx.fillRect(0, 0, BW, 18);
