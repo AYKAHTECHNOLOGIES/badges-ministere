@@ -7,7 +7,11 @@
 <title>Badges AYKAH</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="img/icon-192.png">
-<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Badges AYKAH">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{--vert:#5b1fc4;--vert2:#efe6fd;--orange:#1f0a5e;--ink:#15171a;--mute:#5b6068;--line:#d6d9de;--bg:#f3f4f6}
 *{box-sizing:border-box}
@@ -67,6 +71,11 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </header>
 
 <main id="vueListe">
+<div class="card cache" id="carteInstall" style="border-color:#c9b2f5;background:#f6f0ff">
+<div class="row"><img src="img/icon-192.png" alt="" style="width:48px;height:48px;border-radius:12px">
+<div class="grow"><b>Installer l'application</b><div class="astuce" id="texteInstall" style="margin:2px 0 0">Ajoutez « Badges AYKAH » à votre écran d'accueil : elle s'ouvrira comme une application, même sans internet.</div></div></div>
+<div class="row" style="margin-top:10px"><button class="p grow" id="btnInstall">Installer</button><button id="btnPlusTard">Plus tard</button></div>
+</div>
 <div class="card">
 <div class="row">
 <h2 class="grow" style="margin:0">Employés <span id="nb" style="color:var(--mute);font-weight:400"></span></h2>
@@ -201,5 +210,26 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <script src="js/signature.js"></script>
 <script src="js/badge.js"></script>
 <script src="js/app.js"></script>
+<script>
+(function () {
+  var carte = document.getElementById('carteInstall'), btn = document.getElementById('btnInstall'), txt = document.getElementById('texteInstall'), evt = null;
+  var installe = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  var ignore = false; try { ignore = localStorage.getItem('installPlusTard') === '1'; } catch (e) {}
+  if (installe || ignore) return;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); evt = e; carte.classList.remove('cache'); });
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (ios) {
+    carte.classList.remove('cache'); btn.classList.add('cache');
+    txt.innerHTML = 'Sur iPhone : touchez le bouton <b>Partager</b> (carré avec une flèche) en bas de Safari, puis <b>« Sur l\'écran d\'accueil »</b>.';
+  }
+  btn.onclick = async function () {
+    if (!evt) return;
+    evt.prompt(); var r = await evt.userChoice; evt = null;
+    if (r.outcome === 'accepted') carte.classList.add('cache');
+  };
+  document.getElementById('btnPlusTard').onclick = function () { carte.classList.add('cache'); try { localStorage.setItem('installPlusTard', '1'); } catch (e) {} };
+  window.addEventListener('appinstalled', function () { carte.classList.add('cache'); });
+})();
+</script>
 </body>
 </html>

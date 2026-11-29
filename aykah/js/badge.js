@@ -144,8 +144,8 @@
     guilloche(cx, LILAS, 0.13, 46, 5);
     var logo = await img('img/logo-mark.png');
     if (logo) {
-      cx.save(); cx.globalCompositeOperation = 'screen'; cx.globalAlpha = 0.55; contenir(cx, flou(logo, 46), 120, 30, 230, 190); cx.restore();
-      cx.save(); cx.globalCompositeOperation = 'screen'; cx.globalAlpha = 0.14; contenir(cx, logo, 140, 48, 190, 150); cx.restore();
+      cx.save(); cx.globalCompositeOperation = 'screen'; cx.globalAlpha = 0.75; contenir(cx, flou(logo, 60), 72, 18, 180, 168); cx.restore();
+      cx.save(); cx.globalCompositeOperation = 'screen'; cx.globalAlpha = 0.22; contenir(cx, logo, 92, 34, 140, 136); cx.restore();
     }
 
     arrondi(cx, 11, 8, 42, 40, 7); cx.fillStyle = '#ffffff'; cx.fill();
@@ -199,8 +199,8 @@
     guilloche(cx, VERT, 0.07, 46, 5);
     var logo = await img('img/logo-mark.png');
     if (logo) {
-      cx.save(); cx.globalAlpha = 0.16; contenir(cx, flou(logo, 46), 62, 22, 200, 176); cx.restore();
-      cx.save(); cx.globalAlpha = 0.05; contenir(cx, logo, 82, 40, 160, 140); cx.restore();
+      cx.save(); cx.globalAlpha = 0.26; contenir(cx, flou(logo, 60), 72, 18, 180, 168); cx.restore();
+      cx.save(); cx.globalAlpha = 0.10; contenir(cx, logo, 92, 34, 140, 136); cx.restore();
     }
     var bande = cx.createLinearGradient(0, 0, BW, 0);
     bande.addColorStop(0, '#1c0b52'); bande.addColorStop(1, NUIT);
